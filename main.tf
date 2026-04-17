@@ -2,16 +2,12 @@ provider "aws" {
   region = "us-east-1"
 }
 
-# =========================
-# SQS (ya lo tenías)
-# =========================
+# SQS
 resource "aws_sqs_queue" "queue" {
   name = "hello-queue-terraform"
 }
 
-# =========================
 # IAM ROLE para Lambda
-# =========================
 resource "aws_iam_role" "lambda_role" {
   name = "lambda_terraform_role"
 
@@ -27,17 +23,13 @@ resource "aws_iam_role" "lambda_role" {
   })
 }
 
-# =========================
 # Permisos básicos (logs)
-# =========================
 resource "aws_iam_role_policy_attachment" "lambda_logs" {
   role       = aws_iam_role.lambda_role.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-# =========================
 # Lambda
-# =========================
 resource "aws_lambda_function" "hello_lambda" {
   function_name = "hello-lambda-terraform"
   handler       = "index.handler"
